@@ -1,0 +1,457 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --gki-font-sans:
+        "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+        Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    --gki-font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+.gki-sans {
+    font-family: var(--gki-font-sans);
+}
+
+.gki-serif {
+    font-family: var(--gki-font-serif);
+}
+
+@keyframes gkiShine {
+    0% {
+        transform: translateX(-140%) skewX(-12deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    45% {
+        transform: translateX(140%) skewX(-12deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateX(140%) skewX(-12deg);
+        opacity: 0;
+    }
+}
+
+.gki-card-shine {
+    animation: gkiShine 3.6s ease-in-out infinite;
+}
+
+@keyframes gkiFloatSlow {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.gki-float-slow {
+    animation: gkiFloatSlow 7s ease-in-out infinite;
+}
+
+a {
+    text-decoration: none !important;
+}
+
+@layer utilities {
+    .animate-fadeIn {
+        animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .animate-slideDown {
+        animation: slideDown 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    /* Event Detail Pages - Back Button Styling */
+    .event-back-button {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        padding: 0.5rem 0.75rem !important;
+        background-color: #f3f4f6 !important;
+        border-radius: 0.5rem !important;
+        text-decoration: none !important;
+        color: #374151 !important;
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        border: 1px solid #e5e7eb !important;
+        transition: all 0.2s !important;
+        cursor: pointer !important;
+        line-height: 1.25rem !important;
+    }
+
+    .event-back-button:hover {
+        background-color: #e5e7eb !important;
+        color: #374151 !important;
+        text-decoration: none !important;
+    }
+
+    .event-back-button svg {
+        width: 1rem !important;
+        height: 1rem !important;
+        color: #374151 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .event-back-button span {
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        color: #374151 !important;
+        line-height: 1.25rem !important;
+    }
+
+    /* Fix Navigation Menu Chevron */
+    [data-slot="navigation-menu-trigger"] svg {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px !important;
+        min-height: 16px !important;
+        filter: none !important;
+        transform: none !important;
+        image-rendering: crisp-edges !important;
+        -webkit-font-smoothing: antialiased !important;
+        -moz-osx-font-smoothing: grayscale !important;
+    }
+
+    [data-slot="navigation-menu-trigger"][data-state="open"] svg {
+        transform: rotate(180deg) !important;
+    }
+}
+
+/* Dark Mode Styles */
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+    background-color: #1a1a1a !important;
+    color: #e5e7eb !important;
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .navbar-header,
+[data-theme="dark"] .sidebar {
+    background-color: #2d2d2d !important;
+    color: #e5e7eb !important;
+}
+
+[data-theme="dark"] .card-header {
+    background-color: #252525 !important;
+    border-color: #404040 !important;
+    color: #e5e7eb !important;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+    color: #f3f4f6 !important;
+}
+
+[data-theme="dark"] .text-black,
+[data-theme="dark"] .text-secondary-light {
+    color: #d1d5db !important;
+}
+
+/* Form Elements */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: #374151 !important;
+    color: #f3f4f6 !important;
+    border-color: #4b5563 !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: #9ca3af !important;
+    opacity: 1 !important;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] .form-control:focus {
+    background-color: #374151 !important;
+    border-color: #60a5fa !important;
+    color: #f3f4f6 !important;
+}
+
+/* Select Dropdown */
+[data-theme="dark"] select option {
+    background-color: #374151 !important;
+    color: #f3f4f6 !important;
+}
+
+/* Labels */
+[data-theme="dark"] label,
+[data-theme="dark"] .form-label {
+    color: #e5e7eb !important;
+}
+
+/* Table */
+[data-theme="dark"] .table {
+    color: #e5e7eb !important;
+}
+
+[data-theme="dark"] .table thead th {
+    background-color: #252525 !important;
+    color: #f3f4f6 !important;
+    border-color: #404040 !important;
+}
+
+[data-theme="dark"] .table tbody td {
+    background-color: #2d2d2d !important;
+    border-color: #404040 !important;
+    color: #e5e7eb !important;
+}
+
+[data-theme="dark"] .table tbody tr:hover td {
+    background-color: #374151 !important;
+}
+
+/* Dropdown Menu */
+[data-theme="dark"] .dropdown-menu {
+    background-color: #2d2d2d !important;
+    border-color: #404040 !important;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: #e5e7eb !important;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: #374151 !important;
+    color: #f3f4f6 !important;
+}
+
+/* Sidebar */
+[data-theme="dark"] .sidebar-menu-item {
+    color: #e5e7eb !important;
+}
+
+[data-theme="dark"] .sidebar-menu-item:hover {
+    background-color: #374151 !important;
+}
+
+/* Buttons */
+[data-theme="dark"] .bg-neutral-200 {
+    background-color: #4b5563 !important;
+}
+
+[data-theme="dark"] .text-primary-light {
+    color: #60a5fa !important;
+}
+
+/* Borders */
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border {
+    border-color: #404040 !important;
+}
+
+/* Background Colors */
+[data-theme="dark"] .bg-primary-50 {
+    background-color: #1e3a5f !important;
+}
+
+[data-theme="dark"] .bg-base {
+    background-color: #252525 !important;
+}
+
+/* Sidebar Always Open - No Hover Behavior */
+/* Override default sidebar behavior to keep it always expanded */
+.sidebar {
+    width: 17.1875rem !important;
+}
+
+@media (min-width: 1199px) {
+    .dashboard-main {
+        margin-inline-start: 17.1875rem !important;
+    }
+}
+
+/* Show full logo and text by default */
+.sidebar .sidebar-logo img.light-logo {
+    display: inline-block !important;
+}
+
+.sidebar .sidebar-logo img.dark-logo {
+    display: none !important;
+}
+
+.sidebar .sidebar-logo img.logo-icon {
+    display: none !important;
+}
+
+.sidebar .sidebar-menu li a span {
+    display: inline-block !important;
+}
+
+.sidebar .sidebar-menu li a .menu-icon {
+    margin-inline-end: 0.5rem !important;
+}
+
+.sidebar .sidebar-menu li.sidebar-menu-group-title {
+    display: inline-block !important;
+}
+
+.sidebar .sidebar-menu li.dropdown a::after {
+    display: inline-block !important;
+}
+
+/* Dark mode logo */
+[data-theme="dark"] .sidebar .sidebar-logo img.light-logo {
+    display: none !important;
+}
+
+[data-theme="dark"] .sidebar .sidebar-logo img.dark-logo {
+    display: inline-block !important;
+}
+
+/* When sidebar has 'active' class = collapsed */
+.sidebar.active {
+    width: 86px !important;
+}
+
+@media (min-width: 1199px) {
+    .dashboard-main.active {
+        margin-inline-start: 86px !important;
+    }
+}
+
+/* Collapsed state styling */
+.sidebar.active .sidebar-logo img.light-logo,
+.sidebar.active .sidebar-logo img.dark-logo {
+    display: none !important;
+}
+
+.sidebar.active .sidebar-logo img.logo-icon {
+    display: inline-block !important;
+}
+
+.sidebar.active .sidebar-menu li a span {
+    display: none !important;
+}
+
+.sidebar.active .sidebar-menu li a .menu-icon {
+    margin-inline-end: 0 !important;
+}
+
+.sidebar.active .sidebar-menu li.sidebar-menu-group-title {
+    display: none !important;
+}
+
+.sidebar.active .sidebar-menu li.dropdown.dropdown-open .sidebar-submenu,
+.sidebar.active .sidebar-menu li.dropdown.open .sidebar-submenu {
+    display: none !important;
+}
+
+.sidebar.active .sidebar-menu li.dropdown a::after {
+    display: none !important;
+}
+
+/* DISABLE hover expansion - keep collapsed state on hover */
+.sidebar.active:hover {
+    width: 86px !important;
+}
+
+.sidebar.active:hover .sidebar-logo img.light-logo,
+.sidebar.active:hover .sidebar-logo img.dark-logo {
+    display: none !important;
+}
+
+.sidebar.active:hover .sidebar-logo img.logo-icon {
+    display: inline-block !important;
+}
+
+.sidebar.active:hover .sidebar-menu li a span {
+    display: none !important;
+}
+
+.sidebar.active:hover .sidebar-menu li a .menu-icon {
+    margin-inline-end: 0 !important;
+}
+
+.sidebar.active:hover .sidebar-menu li.dropdown.dropdown-open .sidebar-submenu,
+.sidebar.active:hover .sidebar-menu li.dropdown.open .sidebar-submenu {
+    display: none !important;
+}
+
+.sidebar.active:hover .sidebar-menu li.sidebar-menu-group-title {
+    display: none !important;
+}
+
+.sidebar.active:hover .sidebar-menu li.dropdown a::after {
+    display: none !important;
+}
+
+/* Active menu highlighting */
+.sidebar-menu li.active > a {
+    background-color: rgba(99, 102, 241, 0.1) !important;
+    color: #6366f1 !important;
+    border-left: 3px solid #6366f1 !important;
+}
+
+.sidebar-menu li.active > a .menu-icon {
+    color: #6366f1 !important;
+}
+
+.sidebar-submenu li.active > a {
+    color: #6366f1 !important;
+    font-weight: 600 !important;
+}
+
+.sidebar-submenu li.active > a i {
+    color: #6366f1 !important;
+}
+
+/* Dark mode active menu */
+[data-theme="dark"] .sidebar-menu li.active > a {
+    background-color: rgba(99, 102, 241, 0.2) !important;
+    color: #818cf8 !important;
+    border-left: 3px solid #818cf8 !important;
+}
+
+[data-theme="dark"] .sidebar-menu li.active > a .menu-icon {
+    color: #818cf8 !important;
+}
+
+[data-theme="dark"] .sidebar-submenu li.active > a {
+    color: #818cf8 !important;
+}
+
+[data-theme="dark"] .sidebar-submenu li.active > a i {
+    color: #818cf8 !important;
+}

@@ -1,0 +1,6 @@
+This is a placeholder. You need to create actual Excel file manually with these headers:
+nama_tamu | no_kursi | asal | isinap | warna_kursi | rfid
+
+Sample data:
+John Doe | A1 | Jakarta | Ya | #FF0000 | 12345
+Jane Smith | A2 | Bandung | Tidak | #00FF00 | 67890
